@@ -1,0 +1,17 @@
+# .Net
+/Hozon/obj
+/Hozon/bin
+
+/SourceGenerators/obj
+/SourceGenerators/bin
+
+*.user
+
+# IDE
+.vs/
+.idea/
+*.sln.docstates
+
+# OS
+.DS_Store
+Thumbs.db

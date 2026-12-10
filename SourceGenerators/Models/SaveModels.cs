@@ -1,0 +1,24 @@
+namespace Hozon.Generators.Models;
+
+internal enum NodeKind { Plain, Object, List, Array, Dictionary }
+
+/// <summary>A type as the emitter needs to see it. Plain data with recursive value equality.</summary>
+internal sealed record TypeNode(
+    NodeKind Kind,
+    string TypeName,
+    TypeNode? Element = null,
+    TypeNode? Key = null);   
+
+internal sealed record MemberModel(string Name, string Key, TypeNode Node);
+
+internal sealed record TypeModel(
+    string HintName,
+    string Namespace,
+    string Name,
+    string Keyword,
+    bool IsRoot,
+    bool AddsInterface,
+    int Version,
+    EquatableArray<MemberModel> Members);
+
+internal sealed record AnalysisResult(TypeModel? Model, EquatableArray<DiagnosticData> Diagnostics);
