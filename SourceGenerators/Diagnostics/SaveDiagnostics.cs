@@ -5,11 +5,7 @@ namespace Hozon.Generators.Diagnostics;
 internal static class SaveDiagnostics
 {
     private const string Category = "Hozon";
-    
-    public static readonly DiagnosticDescriptor RuntimeTypesMissing = Error(
-        "PER011", "Hozon runtime types not found",
-        "[Savable] was found, but ISaveObject, ISavable or [Save] could not be resolved. The generator and the Hozon runtime library are out of sync.");
-    
+
     private static DiagnosticDescriptor Error(string id, string title, string message)
         => new(id, title, message, Category, DiagnosticSeverity.Error, isEnabledByDefault: true);
 
@@ -57,4 +53,32 @@ internal static class SaveDiagnostics
     public static readonly DiagnosticDescriptor UnsupportedDictionaryKey = Error(
         "PER012", "Unsupported dictionary key type",
         "Member '{0}' on '{1}' has a Dictionary key type '{2}' that is not Variant-compatible. Keys must be string, int, enum, or a Godot value type.");
+
+    public static readonly DiagnosticDescriptor RuntimeTypesMissing = Error(
+        "PER011", "Hozon runtime types not found",
+        "[Savable] was found, but ISaveObject, ISavable, [Save], [Migrate] or SaveData could not be resolved. The generator and the Hozon runtime library are out of sync.");
+    
+    public static readonly DiagnosticDescriptor MissingMigration = Error(
+        "PER013", "Missing migration",
+        "Type '{0}' is at version {1} but has no [Migrate(From = {2})]. Add a migration for {2} -> {3} (it may be empty if the data did not change).");
+    
+    public static readonly DiagnosticDescriptor DuplicateMigration = Error(
+        "PER014", "Duplicate migration",
+        "Type '{0}' has more than one [Migrate(From = {1})]. Each version needs exactly one migration.");
+    
+    public static readonly DiagnosticDescriptor InvalidMigrationSignature = Error(
+        "PER015", "Invalid migration method",
+        "Migration method '{0}' must be declared as 'static void {0}(SaveData data)'.");
+    
+    public static readonly DiagnosticDescriptor InvalidMigrationRange = Error(
+        "PER016", "Invalid migration version",
+        "Migration method '{0}' has From = {1}, but From must be at least 1 and below the type's version ({2}).");
+    
+    public static readonly DiagnosticDescriptor ReservedKey = Error(
+        "PER017", "Reserved storage key",
+        "Member '{0}' on '{1}' uses the storage key '__v', which is reserved for the save version.");
+    
+    public static readonly DiagnosticDescriptor MigrateWithoutSavable = Error(
+        "PER018", "[Migrate] used on a type that is not [Savable]",
+        "Method '{0}' is marked [Migrate] but type '{1}' is not marked [Savable], so it will never run.");
 }

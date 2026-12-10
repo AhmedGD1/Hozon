@@ -11,14 +11,16 @@ internal sealed record TypeNode(
 
 internal sealed record MemberModel(string Name, string Key, TypeNode Node);
 
+internal sealed record MigrationModel(int From, string MethodName);
+
 internal sealed record TypeModel(
     string HintName,
     string Namespace,
     string Name,
     string Keyword,
-    bool IsRoot,
     bool AddsInterface,
     int Version,
-    EquatableArray<MemberModel> Members);
+    EquatableArray<MemberModel> Members,
+    EquatableArray<MigrationModel> Migrations);
 
 internal sealed record AnalysisResult(TypeModel? Model, EquatableArray<DiagnosticData> Diagnostics);

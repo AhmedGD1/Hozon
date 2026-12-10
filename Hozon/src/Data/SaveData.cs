@@ -7,6 +7,20 @@ namespace Hozon;
 
 public sealed class SaveData
 {
+    public const string VersionKey = "__v";
+
+    public int Version
+    {
+        get => Values.TryGetValue(VersionKey, out var raw) ? raw.As<int>() : 1;
+        set
+        {
+            if (value <= 1)
+                Values.Remove(VersionKey);
+            else
+                Values[VersionKey] = Variant.From(value);
+        }
+    }
+    
     public Dictionary<string, Variant> Values { get; }
 
     public SaveData() => Values = [];
@@ -60,6 +74,8 @@ public sealed class SaveData
     
         var child = new SaveData();
         value.Serialize(child);
+        child.Version = value.SaveVersion;
+    
         return Variant.From(child.Values);
     }
 
@@ -86,6 +102,7 @@ public sealed class SaveData
                 var instance = new T();
                 var wrapped = new SaveData(raw.AsGodotDictionary<string, Variant>());
 
+                instance.Migrate(wrapped);
                 instance.Deserialize(wrapped);
                 return instance;
 
@@ -93,6 +110,16 @@ public sealed class SaveData
                 throw new InvalidDataException(
                     $"Expected a dictionary or null for '{ctx}', got Variant type '{raw.VariantType}'.");
         }
+    }
+
+    public static void ReadInto<T>(T target, Variant raw) where T : class, ISaveObject
+    {
+        Expect(raw, Variant.Type.Dictionary);
+    
+        var wrapped = new SaveData(raw.AsGodotDictionary<string, Variant>());
+    
+        target.Migrate(wrapped);
+        target.Deserialize(wrapped);
     }
 
     #endregion
@@ -162,11 +189,54 @@ public sealed class SaveData
     
         return result;
     }
-    
+
     private static void Expect(Variant raw, Variant.Type expected)
     {
         if (raw.VariantType != expected)
             throw new InvalidDataException(
                 $"Expected Variant type '{expected}', got '{raw.VariantType}'.");
     }
+
+    #region Migration Helpers
+    
+    public bool Rename(string oldKey, string newKey)
+    {
+        if (!Values.TryGetValue(oldKey, out var raw))
+            return false;
+    
+        Values.Remove(oldKey);
+        Values[newKey] = raw;
+        return true;
+    }
+    
+    public void SetDefault<[MustBeVariant] T>(string key, T value)
+    {
+        if (!Values.ContainsKey(key))
+            Values[key] = Variant.From(value);
+    }
+    
+    public bool Transform<[MustBeVariant] TFrom, [MustBeVariant] TTo>(string key, Func<TFrom, TTo> convert)
+    {
+        if (!Values.TryGetValue(key, out var raw))
+            return false;
+    
+        Values[key] = Variant.From(convert(raw.As<TFrom>()));
+        return true;
+    }
+    
+    public bool TryGetChild(string key, out SaveData child)
+    {
+        if (Values.TryGetValue(key, out var raw) && raw.VariantType == Variant.Type.Dictionary)
+        {
+            child = new SaveData(raw.AsGodotDictionary<string, Variant>());
+            return true;
+        }
+    
+        child = null;
+        return false;
+    }
+    
+    public void SetChild(string key, SaveData child) => Values[key] = Variant.From(child.Values);
+    
+    #endregion
 }
