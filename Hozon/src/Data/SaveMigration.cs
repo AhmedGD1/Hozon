@@ -4,7 +4,7 @@ using System.IO;
 namespace Hozon;
 
 /// <summary>The migration driver. Generated Migrate methods call this; so can hand-written ones.</summary>
-public static class SaveMigration
+public static partial class SaveMigration
 {
     /// <summary>
     /// Upgrades <paramref name="data"/> in place from its stored version up to <paramref name="target"/>.
@@ -20,7 +20,7 @@ public static class SaveMigration
                 $"'{typeName}' data has an invalid version ({version}).");
 
         if (version > target)
-            throw new InvalidDataException(
+            throw new NewerVersionException(
                 $"'{typeName}' data was saved by a newer build (data version {version}, this build understands up to {target}).");
 
         while (version < target)
