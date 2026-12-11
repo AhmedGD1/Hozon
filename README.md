@@ -5,43 +5,33 @@ A save/load library for Godot 4 C#. Mark your data with `[Savable]` and `[Save]`
 ## Requirements
 
 - Godot 4 (.NET build). The library targets `net8.0` and is built against `GodotSharp` 4.7.2.
-- The source generator lives in a separate `netstandard2.0` project (Roslyn `Microsoft.CodeAnalysis.CSharp` 4.11.0).
+- The source generator lives in a separate `netstandard2.0` project (Roslyn `Microsoft.CodeAnalysis.CSharp` 4.8.0).
 
-## Setup
+## Installation
 
-Hozon is not on NuGet yet, so you add it to your project as a source dependency: your game's `.csproj` references the library and its source generator directly. This also lets you step into the library's source while debugging.
+Hozon is available as a NuGet package.
 
-**1. Clone the repository outside your project.**
-
-Clone it next to your Godot project (not inside it, to keep Godot's filesystem dock from scanning its contents):
+Install it through the .NET CLI:
 
 ```bash
-git clone https://github.com/AhmedGD1/Hozon.git
+dotnet add package Saku.Hozon
 ```
 
-**2. Reference it from your game's `.csproj`.**
-
-Open your Godot project's `.csproj` (same name as your project, in the project root) and add two `ProjectReference`s inside an `<ItemGroup>`: one for the library itself, one for its source generator:
+Or add it directly to your project's `.csproj`:
 
 ```xml
 <ItemGroup>
-  <ProjectReference Include="..\Hozon\Hozon\Hozon.csproj" />
-
-  <ProjectReference Include="..\Hozon\SourceGenerators\SourceGenerators.csproj"
-                    OutputItemType="Analyzer"
-                    ReferenceOutputAssembly="false" />
+    <PackageReference Include="Saku.Hozon" Version="0.9.0" />
 </ItemGroup>
 ```
 
-Adjust the paths to wherever you actually cloned it, relative to your `.csproj`. If you skip the `SourceGenerators` reference, `SaveManager` and `SaveData` still work, but `[Savable]` / `[Save]` / `[Migrate]` generate nothing and you have to implement `ISaveObject` by hand.
+The package includes both the Hozon runtime library and its
+Roslyn source generator. No additional analyzer references
+or manual source-generator configuration are required.
 
-**3. Build.**
-
-From Godot, build the project as usual (or `dotnet build` from the command line). No import step is needed.
-
-**Updating:** Run `git pull` inside the cloned repository.
-
-A NuGet package is planned, and this section will change when it is published.
+**Requirements:**
+- Godot 4.7.2 (.NET build)
+- .NET 8.0
 
 ## Quick example
 

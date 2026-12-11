@@ -12,7 +12,7 @@ internal static class TypeClassifier
         "Vector3", "Vector3I", "Vector4", "Vector4I",
         "Transform2D", "Transform3D", "Plane", "Quaternion",
         "Aabb", "Basis", "Projection", "Color",
-        "StringName", "NodePath", "Rid", "Variant",
+        "StringName", "NodePath", "Variant",
     ];
 
     public static bool Implements(ITypeSymbol type, INamedTypeSymbol @interface)

@@ -1,13 +1,66 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <!-- Build configuration -->
     <TargetFramework>net8.0</TargetFramework>
-    <AssemblyName>Saku.Hozon</AssemblyName>
     <RootNamespace>Hozon</RootNamespace>
+    <AssemblyName>Saku.Hozon</AssemblyName>
+
+    <!-- Documentation -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <!-- NuGet metadata -->
+    <PackageId>Saku.Hozon</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Saku</Authors>
+    <Description>
+      A save/load library for Godot 4 C# featuring source-generated
+      serialization, versioned migrations, save slots, and configurable
+      storage with compression and encryption.
+    </Description>
+
+    <PackageTags>Godot;GodotEngine;CSharp;Serialization;SaveSystem;SourceGenerator</PackageTags>
+
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+
+    <RepositoryUrl>https://github.com/AhmedGD1/Hozon</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/AhmedGD1/Hozon</PackageProjectUrl>
+
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Godot dependency -->
     <PackageReference Include="GodotSharp" Version="4.7.2" />
+
+    <!-- Source generator project -->
+    <ProjectReference
+      Include="..\SourceGenerators\SourceGenerators.csproj"
+      OutputItemType="Analyzer"
+      ReferenceOutputAssembly="false" />
   </ItemGroup>
-  
+
+  <ItemGroup>
+    <!-- Package README -->
+    <None Include="..\README.md"
+          Pack="true"
+          PackagePath="\" />
+
+    <!-- Package license -->
+    <None Include="..\LICENSE"
+          Pack="true"
+          PackagePath="\" />
+
+    <!-- Package the source generator -->
+    <None Include="..\SourceGenerators\bin\$(Configuration)\netstandard2.0\SourceGenerators.dll"
+          Pack="true"
+          PackagePath="analyzers/dotnet/cs/"
+          Visible="false" />
+  </ItemGroup>
+
 </Project>
