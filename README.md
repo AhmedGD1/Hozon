@@ -21,7 +21,7 @@ Or add it directly to your project's `.csproj`:
 
 ```xml
 <ItemGroup>
-    <PackageReference Include="Saku.Hozon" Version="0.9.0" />
+    <PackageReference Include="Saku.Hozon" Version="1.0.0" />
 </ItemGroup>
 ```
 
