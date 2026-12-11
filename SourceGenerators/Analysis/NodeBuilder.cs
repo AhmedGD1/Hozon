@@ -36,6 +36,9 @@ internal static class NodeBuilder
             if (TypeClassifier.IsConstructedFrom(named, "System.Collections.Generic", "List", 1))
                 return Wrap(NodeKind.List, name, Build(named.TypeArguments[0], known));
 
+            if (TypeClassifier.IsConstructedFrom(named, "System.Collections.Generic", "HashSet", 1))
+                return Wrap(NodeKind.Set, name, Build(named.TypeArguments[0], known));
+
             if (TypeClassifier.IsConstructedFrom(named, "System.Collections.Generic", "Dictionary", 2))
                 return BuildDictionary(named, name, known);
         }

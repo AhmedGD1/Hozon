@@ -48,6 +48,9 @@ internal static class TypeAnalyzer
                 return Reject(diagnostics, SaveDiagnostics.InheritanceNotSupported, typeLocation, type.Name, baseType.Name);
         }
 
+        if (IsGodotObject(type) && !TypeClassifier.Implements(type, known.Savable))
+            diagnostics.Add(DiagnosticData.Create(SaveDiagnostics.NodeNotSavable, typeLocation, type.Name));
+
         int version = ReadNamedInt(context.Attributes[0], "Version", fallback: 1);
 
         if (version < 1)
@@ -249,5 +252,16 @@ internal static class TypeAnalyzer
     {
         diagnostics.Add(DiagnosticData.Create(descriptor, location, args));
         return new AnalysisResult(null, new EquatableArray<DiagnosticData>([.. diagnostics]));
+    }
+
+    private static bool IsGodotObject(INamedTypeSymbol type)
+    {
+        for (INamedTypeSymbol? b = type.BaseType; b is not null; b = b.BaseType)
+        {
+            if (b.Name == "GodotObject" && b.ContainingNamespace?.ToDisplayString() == "Godot")
+                return true;
+        }
+    
+        return false;
     }
 }

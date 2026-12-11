@@ -137,21 +137,28 @@ public sealed class SaveData
     
         return Variant.From(array);
     }
-    
+
     public static System.Collections.Generic.List<T> ReadList<T>(Variant raw, Func<Variant, T> read)
     {
         if (raw.VariantType == Variant.Type.Nil)
             return null;
-    
+
         Expect(raw, Variant.Type.Array);
-    
+
         var source = raw.AsGodotArray();
         var list = new System.Collections.Generic.List<T>(source.Count);
-    
+
         foreach (Variant item in source)
             list.Add(read(item));
-    
+
         return list;
+    }
+
+    public static System.Collections.Generic.HashSet<T> ReadHashSet<T>(Variant raw, Func<Variant, T> read)
+    {
+        var list = ReadList(raw, read);
+    
+        return list is null ? null : [.. list];
     }
     
     public static T[] ReadArray<T>(Variant raw, Func<Variant, T> read)

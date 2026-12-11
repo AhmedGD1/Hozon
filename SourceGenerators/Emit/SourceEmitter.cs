@@ -124,9 +124,9 @@ internal static class SourceEmitter
         NodeKind.Plain  => $"global::Godot.Variant.From({expr})",
         NodeKind.Object => $"{SaveData}.WriteObject({expr})",
     
-        NodeKind.List or NodeKind.Array =>
+        NodeKind.List or NodeKind.Array or NodeKind.Set =>
             $"{SaveData}.WriteCollection({expr}, static e{depth} => {ToVariant(node.Element!, $"e{depth}", depth + 1)})",
-    
+        
         NodeKind.Dictionary =>
             $"{SaveData}.WriteDictionary({expr}, " +
             $"static k{depth} => {ToVariant(node.Key!, $"k{depth}", depth + 1)}, " +
@@ -138,20 +138,23 @@ internal static class SourceEmitter
     /// <summary>An expression that turns the Variant <paramref name="expr"/> back into this node's type.</summary>
     private static string FromVariant(TypeNode node, string expr, int depth) => node.Kind switch
     {
-        NodeKind.Plain  => $"{expr}.As<{node.TypeName}>()",
+        NodeKind.Plain => $"{expr}.As<{node.TypeName}>()",
         NodeKind.Object => $"{SaveData}.ReadObject<{node.TypeName}>({expr})",
-    
+
         NodeKind.List =>
             $"{SaveData}.ReadList({expr}, static e{depth} => {FromVariant(node.Element!, $"e{depth}", depth + 1)})",
-    
+
         NodeKind.Array =>
             $"{SaveData}.ReadArray({expr}, static e{depth} => {FromVariant(node.Element!, $"e{depth}", depth + 1)})",
-    
+
+        NodeKind.Set =>
+            $"{SaveData}.ReadHashSet({expr}, static e{depth} => {FromVariant(node.Element!, $"e{depth}", depth + 1)})",
+
         NodeKind.Dictionary =>
             $"{SaveData}.ReadDictionary({expr}, " +
             $"static k{depth} => {FromVariant(node.Key!, $"k{depth}", depth + 1)}, " +
             $"static v{depth} => {FromVariant(node.Element!, $"v{depth}", depth + 1)})",
-    
+
         _ => throw new System.ArgumentOutOfRangeException(nameof(node)),
     };
 

@@ -9,6 +9,7 @@
 
 # IDE
 .vs/
+.zed/
 .idea/
 *.sln.docstates
 
