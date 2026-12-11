@@ -11,6 +11,9 @@ public sealed class BinarySaveFormat : ISaveFormat
 
     public Variant Decode(byte[] bytes)
     {
+        if (bytes is null || bytes.Length == 0)
+            throw new InvalidDataException("Invalid or empty binary save data.");
+
         Variant result = GD.BytesToVar(bytes);
 
         if (result.VariantType == Variant.Type.Nil)
