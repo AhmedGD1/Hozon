@@ -140,7 +140,7 @@ public sealed class SaveStorage
             throw;
         }
 
-        if (!actual.AsSpan().SequenceEqual(expected))
+        if (!actual.SequenceEqual(expected))
         {
             RemoveIfExists(temp);
             throw new SaveStorageException("The written save did not match what was meant to be written.", temp, Error.FileCorrupt);
@@ -220,10 +220,10 @@ public sealed class SaveStorage
         byte[] head = raw.GetBuffer(4);
         raw.Close();
 
-        if (head.AsSpan().SequenceEqual(CompressedMagic))
+        if (head.SequenceEqual(CompressedMagic))
             return StorageMode.Compressed;
 
-        if (head.AsSpan().SequenceEqual(EncryptedMagic))
+        if (head.SequenceEqual(EncryptedMagic))
             return StorageMode.Encrypted;
 
         return StorageMode.Plain;

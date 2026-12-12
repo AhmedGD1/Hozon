@@ -1,4 +1,3 @@
-
 name: Publish NuGet Package
 
 on:
@@ -24,7 +23,7 @@ jobs:
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
 
       - name: Extract package version from release tag
         id: version

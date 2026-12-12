@@ -2,17 +2,14 @@ namespace Hozon;
 
 public sealed class SaveOptions
 {
-    private ISaveFormat format;
-    private StorageOptions storage;
-
     /// <summary>Save only: your own slot metadata (playtime, level name, ...). Replaces the slot's custom metadata.</summary>
     public Godot.Collections.Dictionary<string, Godot.Variant> Metadata { get; init; }
 
     /// <summary>How the slot is encoded. Used when saving; loading detects the file by its extension.</summary>
-    public ISaveFormat Format { get => format ?? SaveFormats.Json; init => format = value; }
+    public ISaveFormat Format { get => field ?? SaveFormats.Json; init; }
 
     /// <summary>Plain / compressed / encrypted, password, and so on (step 5).</summary>
-    public StorageOptions Storage { get => storage ??= new StorageOptions(); init => storage = value; }
+    public StorageOptions Storage { get => field ??= new StorageOptions(); init; }
 
     /// <summary>Where slot files live.</summary>
     public string Directory { get; init; } = "user://saves";

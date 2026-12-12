@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <!-- Build configuration -->
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Hozon</RootNamespace>
     <AssemblyName>Saku.Hozon</AssemblyName>
 
@@ -13,7 +13,7 @@
 
     <!-- NuGet metadata -->
     <PackageId>Saku.Hozon</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Authors>Saku</Authors>
     <Description>
       A save/load library for Godot 4 C# featuring source-generated
@@ -31,12 +31,11 @@
     <PackageProjectUrl>https://github.com/AhmedGD1/Hozon</PackageProjectUrl>
 
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
-
   </PropertyGroup>
 
   <ItemGroup>
     <!-- Godot dependency -->
-    <PackageReference Include="GodotSharp" Version="4.7.2" />
+    <PackageReference Include="GodotSharp" Version="4.8.0" />
 
     <!-- Source generator project -->
     <ProjectReference
