@@ -7,6 +7,12 @@ A save/load library for Godot 4 C#. Mark your data with `[Savable]` and `[Save]`
 - Godot 4.8 (.NET build)
 - .NET 10.0
 
+> **Using a Godot version older than 4.8?** Use Hozon **v1.0.0**, which is available for previous Godot versions:
+>
+> ```bash
+> dotnet add package Saku.Hozon --version 1.0.0
+> ```
+
 ## Installation
 
 Install the NuGet package:
